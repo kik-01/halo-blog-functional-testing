@@ -1,0 +1,21 @@
+# BUG-H03（候选缺陷，待候选人复核）服务端日志片段
+# 来源：D:\halo-deploy\run-out.log（Halo 2.20.18，PID 12584）
+# 触发：接口创建文章 excerpt.autoGenerate=true 且内容快照 content 字段缺失
+# 现象：PostReconciler.getExcerpt 抛 NPE 并无限 re-enqueue，阻塞该文章发布
+# 说明：接口路径可复现；UI 正常创建路径（content 由编辑器填充）未触发。问题文章 post-IyWvY 已硬删止住循环。
+
+2026-12-12T15:18:10.887+08:00 ERROR 12584 --- [ostReconciler-1] r.h.a.e.controller.DefaultController : Reconciler in run.halo.app.core.reconciler.PostReconciler-worker-1 aborted with an error, re-enqueuing...
+
+java.lang.NullPointerException: Cannot invoke "java.lang.CharSequence.toString()" because "charSequence" is null
+	at com.google.common.hash.AbstractHasher.putString(AbstractHasher.java:61) ~[guava-33.3.1-jre.jar!/:na]
+	at com.google.common.hash.AbstractHashFunction.hashString(AbstractHashFunction.java:47) ~[guava-33.3.1-jre.jar!/:na]
+	at run.halo.app.core.reconciler.PostReconciler.getExcerpt(PostReconciler.java:391) ~[!/:2.20.18]
+	at run.halo.app.core.reconciler.PostReconciler.lambda$reconcile$2(PostReconciler.java:168) ~[!/:2.20.18]
+	at java.base/java.util.Optional.ifPresent(Optional.java:178) ~[na:na]
+	at run.halo.app.core.reconciler.PostReconciler.reconcile(PostReconciler.java:106) ~[!/:2.20.18]
+	at run.halo.app.core.reconciler.PostReconciler.reconcile(PostReconciler.java:86) ~[!/:2.20.18]
+	at run.halo.app.extension.controller.DefaultController$Worker.run(DefaultController.java:178) ~[api-2.20.18.jar!/:na]
+	at org.springframework.core.task.SimpleAsyncTaskExecutor$TaskTrackingRunnable.run(SimpleAsyncTaskExecutor.java:411) ~[spring-core-6.2.5.jar!/:na]
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:309) ~[na:na]
+
+# 对照：excerpt.autoGenerate=false（excerpt.raw 显式给值）时，getExcerpt 不走 content 哈希分支，发布正常。

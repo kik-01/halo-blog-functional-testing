@@ -1,0 +1,7 @@
+{
+  "tc": "TC41",
+  "title": "判定表R4-未审核且隐藏不展示",
+  "action": "approved=false,hidden=true; name=comment-tswfO",
+  "obs": "公开评论接口在列=False（应False）",
+  "verdict": "通过"
+}

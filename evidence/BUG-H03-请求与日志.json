@@ -1,0 +1,39 @@
+{
+  "缺陷": "BUG-H03（一般/P2）",
+  "复现请求体": {
+    "post": {
+      "spec": {
+        "title": "BUG-H03复现文章",
+        "slug": "bug-h03-repro",
+        "owner": "admin",
+        "template": "",
+        "cover": "",
+        "deleted": false,
+        "publish": true,
+        "pinned": false,
+        "allowComment": true,
+        "visible": "PUBLIC",
+        "priority": 0,
+        "excerpt": {
+          "autoGenerate": true,
+          "raw": ""
+        },
+        "categories": [],
+        "tags": [],
+        "htmlMetas": []
+      },
+      "metadata": {
+        "generateName": "post-"
+      }
+    },
+    "content": {
+      "raw": "<p>正文</p>",
+      "rawType": "HTML"
+    }
+  },
+  "说明": "content仅给raw未给content字段，excerpt.autoGenerate=true",
+  "日志_re_enqueuing次数": 14,
+  "日志_charSequence_NPE次数": 14,
+  "现象": "PostReconciler.getExcerpt:391 NPE 并 re-enqueue（日志连续多次）",
+  "对照": "autoGenerate=false 时正常"
+}

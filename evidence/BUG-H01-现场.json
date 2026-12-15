@@ -1,0 +1,29 @@
+{
+  "缺陷": "BUG-H01",
+  "现场SQL_slug_hello_halo计数": "2",
+  "公开列表_permalink_hello_halo": [
+    {
+      "title": "测试文章A：发布流程验证",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    },
+    {
+      "title": "Hello Halo",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    }
+  ],
+  "全部permalink": [
+    {
+      "title": "测试文章A：发布流程验证",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    },
+    {
+      "title": "Hello Halo",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    }
+  ],
+  "结论": "两篇文章slug均为hello-halo，permalink相同，固定链接冲突"
+}

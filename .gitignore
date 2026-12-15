@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 日志与大文件（服务端运行日志不进仓库；缺陷证据日志为 .txt 保留）
+*.log
+run-out*.log
+run-err*.log
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时探明脚本（非交付物）
+tools/_debug*.py
+tools/_probe*.py
+
+# 说明：evidence/（截图/JSON/HAR/缺陷证据日志 .txt）与 tools/ 执行脚本随仓库提交，供复现验证。
+# 本地路径已相对化/环境变量化（HALO_DEPLOY）；会话 Cookie/账号为本地测试环境凭据。

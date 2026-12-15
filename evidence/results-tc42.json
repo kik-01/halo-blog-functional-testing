@@ -1,0 +1,22 @@
+{
+  "tc": "TC42",
+  "title": "接口建文章autoGenerate=true且content缺失-摘要生成应容错",
+  "action": "POST console/posts, excerpt.autoGenerate=true, content仅raw缺content字段; name=post-tPFHF",
+  "创建响应": 200,
+  "obs": "创建200落库；日志新增NPE=10次、re-enqueue=10次；前台/archives状态=404（预期拒绝或容错，实际NPE并re-enqueue）",
+  "新增NPE次数": 10,
+  "新增re_enqueue次数": 10,
+  "前台状态": 404,
+  "NPE日志样例": [
+    "java.lang.NullPointerException: Cannot invoke \"java.lang.CharSequence.toString()\" because \"charSequence\" is null",
+    "\tat run.halo.app.core.reconciler.PostReconciler.getExcerpt(PostReconciler.java:391) ~[!/:2.20.18]",
+    "java.lang.NullPointerException: Cannot invoke \"java.lang.CharSequence.toString()\" because \"charSequence\" is null"
+  ],
+  "re_enqueue日志样例": [
+    "2026-12-12T18:05:34.795+08:00 ERROR 12584 --- [ostReconciler-1] r.h.a.e.controller.DefaultController     : Reconciler in run.halo.app.core.reconciler.PostReconciler-worker-1 aborted with an error, re-enqueuing...",
+    "2026-12-12T18:05:34.809+08:00 ERROR 12584 --- [ostReconciler-1] r.h.a.e.controller.DefaultController     : Reconciler in run.halo.app.core.reconciler.PostReconciler-worker-1 aborted with an error, re-enqueuing...",
+    "2026-12-12T18:05:34.835+08:00 ERROR 12584 --- [ostReconciler-1] r.h.a.e.controller.DefaultController     : Reconciler in run.halo.app.core.reconciler.PostReconciler-worker-1 aborted with an error, re-enqueuing..."
+  ],
+  "verdict": "失败",
+  "bug": "BUG-H03"
+}

@@ -1,0 +1,29 @@
+.run(SimpleAsyncTaskExecutor.java:411) ~[spring-core-6.2.5.jar!/:6.2.5]
+	at java.base/java.lang.VirtualThread.run(VirtualThread.java:309) ~[na:na]
+
+2026-12-12T15:36:53.156+08:00 ERROR 12584 --- [ctor-http-nio-3] a.w.r.e.AbstractErrorWebExceptionHandler : [deef2477-628]  500 Server Error for HTTP GET "/apis/api.console.halo.run/v1alpha1/comments?page=1&size=20"
+
+java.lang.IllegalArgumentException: Version must not be blank
+	at org.springframework.util.Assert.hasText(Assert.java:253) ~[spring-core-6.2.5.jar!/:6.2.5]
+	Suppressed: reactor.core.publisher.FluxOnAssembly$OnAssemblyException: 
+Error has been observed at the following site(s):
+	*__checkpoint ⇢ run.halo.app.security.InitializeRedirectionWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ run.halo.app.infra.webfilter.LocaleChangeWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ run.halo.app.security.device.DeviceSessionFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityWebFilterChainProxy [DefaultWebFilterChain]
+	*__checkpoint ⇢ AuthorizationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ ExceptionTranslationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ LogoutWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ ServerRequestCacheWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityContextServerWebExchangeWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityWebFilterChainProxy [DefaultWebFilterChain]
+	*__checkpoint ⇢ AnonymousAuthenticationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityWebFilterChainProxy [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityWebFilterChainProxy [DefaultWebFilterChain]
+	*__checkpoint ⇢ AuthenticationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ AuthenticationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ AuthenticationWebFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ MapOAuth2AuthenticationFilter [DefaultWebFilterChain]
+	*__checkpoint ⇢ SecurityWebFilterChainProxy [DefaultWebFilterChain]
+	*__checkpoint ⇢  [DefaultWebFilterChain]
+	*__checkp

@@ -1,0 +1,14 @@
+{
+  "改参重放_错误密码": {
+    "改了什么": "password 改为 WrongPass@999 的 RSA 密文，username/_csrf 不变",
+    "status": 302,
+    "Location": "/login?error=invalid-credential&method=local",
+    "获得SESSION": false
+  },
+  "重放_正确密码": {
+    "status": 302,
+    "Location": "/uc",
+    "获得SESSION": true
+  },
+  "结论": "改参重放可区分凭证有效/无效：错误密码重定向回登录页(invalid-credential)无SESSION，正确密码302并下发SESSION；仅测试取证，非攻击"
+}

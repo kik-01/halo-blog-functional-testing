@@ -1,0 +1,41 @@
+{
+  "缺陷": "BUG-H02",
+  "创建请求体": {
+    "apiVersion": "content.halo.run/v1alpha1",
+    "kind": "Comment",
+    "metadata": {
+      "generateName": "comment-",
+      "creationTimestamp": "2026-12-12T08:48:37.749Z"
+    },
+    "spec": {
+      "raw": "BUG-H02触发评论：subjectRef缺version。",
+      "content": "BUG-H02触发评论：subjectRef缺version。",
+      "subjectRef": {
+        "group": "content.halo.run",
+        "kind": "Post",
+        "name": "40b05b70-f0de-4221-b6f0-9ad49af4fa48"
+      },
+      "owner": {
+        "kind": "Email",
+        "name": "guest-tc@test.local",
+        "displayName": "游客TC"
+      },
+      "ipAddress": "127.0.0.1",
+      "userAgent": "python-requests",
+      "priority": 0,
+      "top": false,
+      "allowNotification": false,
+      "approved": false,
+      "hidden": false,
+      "creationTime": "2026-12-12T08:48:37.749Z"
+    }
+  },
+  "创建响应": 201,
+  "脏评论name": "comment-TRYnV",
+  "后台列表500响应": {
+    "status": 500,
+    "body": "{\"type\":\"about:blank\",\"title\":\"服务器内部错误\",\"status\":500,\"detail\":\"服务器内部发生错误，请稍候再试。\",\"instance\":\"http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/comments?page=1&size=20\",\"requestId\":\"6a88f0a2-705\",\"timestamp\":\"2026-12-12T08:48:38.764477100Z\"}"
+  },
+  "恢复步骤": "PATCH /metadata/finalizers=[] 清 comment-protection → DELETE → GET",
+  "恢复后列表状态": 200
+}

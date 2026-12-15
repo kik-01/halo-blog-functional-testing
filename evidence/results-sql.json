@@ -1,0 +1,130 @@
+[
+  {
+    "id": "SQL01",
+    "title": "文章资源总数",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/posts/%';",
+    "expect": ">=3",
+    "value": "4",
+    "raw": "COUNT(*)\n4\n(1 row, 4 ms)"
+  },
+  {
+    "id": "SQL02",
+    "title": "已发布文章数(publish=true)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/posts/%' AND UTF8TOSTRING(DATA) LIKE '%\"publish\":true%';",
+    "expect": ">=2",
+    "value": "2",
+    "raw": "COUNT(*)\n2\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL03",
+    "title": "slug=test-post-a 的文章数(唯一性核对BUG-H01)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/posts/%' AND UTF8TOSTRING(DATA) LIKE '%\"slug\":\"test-post-a\"%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL04",
+    "title": "评论资源总数",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/comments/%';",
+    "expect": ">=3",
+    "value": "7",
+    "raw": "COUNT(*)\n7\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL05",
+    "title": "已审核评论数(approved=true)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/comments/%' AND UTF8TOSTRING(DATA) LIKE '%\"approved\":true%';",
+    "expect": ">=3",
+    "value": "4",
+    "raw": "COUNT(*)\n4\n(1 row, 4 ms)"
+  },
+  {
+    "id": "SQL06",
+    "title": "隐藏评论数(hidden=true)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/comments/%' AND UTF8TOSTRING(DATA) LIKE '%\"hidden\":true%';",
+    "expect": ">=1",
+    "value": "2",
+    "raw": "COUNT(*)\n2\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL07",
+    "title": "分类资源数(含qa-cat)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/categories/%' AND UTF8TOSTRING(DATA) LIKE '%\"slug\":\"qa-cat\"%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL08",
+    "title": "标签资源数(含qa-tag)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/tags/%' AND UTF8TOSTRING(DATA) LIKE '%\"slug\":\"qa-tag\"%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 4 ms)"
+  },
+  {
+    "id": "SQL09",
+    "title": "回收站文章数(deleted=true)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/posts/%' AND UTF8TOSTRING(DATA) LIKE '%\"deleted\":true%';",
+    "expect": ">=0",
+    "value": "0",
+    "raw": "COUNT(*)\n0\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL10",
+    "title": "用户资源数(admin/contrib01)",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/users/%';",
+    "expect": ">=2",
+    "value": "4",
+    "raw": "COUNT(*)\n4\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL11",
+    "title": "文章A publish=true（状态级）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48' AND UTF8TOSTRING(DATA) LIKE '%\"publish\":true%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL12",
+    "title": "文章A deleted=false（状态级）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48' AND UTF8TOSTRING(DATA) LIKE '%\"deleted\":true%';",
+    "expect": "=0",
+    "value": "0",
+    "raw": "COUNT(*)\n0\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL13",
+    "title": "文章A slug=test-post-a（状态级）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48' AND UTF8TOSTRING(DATA) LIKE '%\"slug\":\"test-post-a\"%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 6 ms)"
+  },
+  {
+    "id": "SQL14",
+    "title": "游客评论approved=true（状态级）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/comments/47033063-58f5-4ef6-9e90-ac36ef06132c' AND UTF8TOSTRING(DATA) LIKE '%\"approved\":true%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 4 ms)"
+  },
+  {
+    "id": "SQL15",
+    "title": "游客评论hidden=false（状态级）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '%/comments/47033063-58f5-4ef6-9e90-ac36ef06132c' AND UTF8TOSTRING(DATA) LIKE '%\"hidden\":true%';",
+    "expect": "=0",
+    "value": "0",
+    "raw": "COUNT(*)\n0\n(1 row, 3 ms)"
+  },
+  {
+    "id": "SQL16",
+    "title": "slug=hello-halo计数（恢复后=1，缺陷现场=2见BUG-H01-现场.json）",
+    "sql": "SELECT COUNT(*) FROM EXTENSIONS WHERE NAME LIKE '/registry/content.halo.run/posts/%' AND UTF8TOSTRING(DATA) LIKE '%\"slug\":\"hello-halo\"%';",
+    "expect": "=1",
+    "value": "1",
+    "raw": "COUNT(*)\n1\n(1 row, 3 ms)"
+  }
+]

@@ -1,0 +1,210 @@
+[
+  {
+    "tc": "TC16",
+    "title": "新建文章保存为草稿",
+    "action": "POST /posts publish=false -> 200",
+    "obs": "name=post-tFhWz, 前台公开列表含B=False（草稿应不含）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC17",
+    "title": "发布文章前台可见",
+    "action": "PUT /publish -> 200",
+    "obs": "公开列表含B=True, /archives/test-post-b HTTP 200, 正文匹配=True",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC18",
+    "title": "取消发布前台不可见",
+    "action": "PUT /unpublish -> 200",
+    "obs": "公开列表含B=False（应不含）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC19",
+    "title": "删除文章进回收站",
+    "action": "PUT /recycle -> 200",
+    "obs": "spec.deleted=True, 公开列表含B=False",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC20",
+    "title": "回收站恢复文章",
+    "action": "PATCH /spec/deleted=false -> 200",
+    "obs": "spec.deleted=False, 单读 HTTP 200",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC21",
+    "title": "彻底删除文章不可恢复",
+    "action": "DELETE ext /posts -> 200",
+    "obs": "再查 HTTP 404（应404）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC22",
+    "title": "文章标题300字符",
+    "action": "POST /posts title=300字",
+    "obs": "HTTP 200, 落库标题长度=300",
+    "verdict": "通过（接受，需确认是否应限长）",
+    "bug": ""
+  },
+  {
+    "tc": "TC23",
+    "title": "文章别名含空格/中文/特殊符",
+    "action": "POST /posts slug='测试 别名!@#'",
+    "obs": "HTTP 200, 落库slug='测试 别名!@#'",
+    "verdict": "通过（接受，需确认别名规范）",
+    "bug": ""
+  },
+  {
+    "tc": "TC24",
+    "title": "空正文文章发布",
+    "action": "POST /posts content='' publish=true",
+    "obs": "HTTP 200, 发布后前台页 HTTP 200",
+    "verdict": "通过（允许发布，需确认是否应拦截）",
+    "bug": ""
+  },
+  {
+    "tc": "TC25",
+    "title": "新建分类落库",
+    "action": "POST ext /categories -> 201",
+    "obs": "name=category-swpVH, slug=qa-cat",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC26",
+    "title": "文章关联分类",
+    "action": "PATCH /spec/categories -> 200",
+    "obs": "postA.categories=['category-swpVH']",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC27",
+    "title": "新建标签并关联文章",
+    "action": "POST ext /tags -> 201; PATCH tags -> 200",
+    "obs": "tag=tag-Ptzgx, postA.tags=['tag-Ptzgx']",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC28",
+    "title": "游客评论创建待审核",
+    "action": "POST ext /comments -> 201",
+    "obs": "name=comment-aCJru, approved=False（应false）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC29",
+    "title": "管理员审核通过评论",
+    "action": "PATCH /spec/approved=true -> 200",
+    "obs": "approved=True（前台展示由 UI 取证脚本核验）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC30",
+    "title": "评论空内容提交",
+    "action": "POST ext /comments raw=''",
+    "obs": "HTTP 400 | {\"type\":\"about:blank\",\"title\":\"Schema Violation\",\"status\":400,\"detail\":\"Validati",
+    "verdict": "通过（拒绝）",
+    "bug": ""
+  },
+  {
+    "tc": "TC31",
+    "title": "投稿者评论待审核",
+    "action": "POST /comments owner=User/contrib01 -> 201",
+    "obs": "name=comment-UIeeb, approved=False（应false）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC32",
+    "title": "评论subjectRef缺version仍被接受",
+    "action": "POST /comments subjectRef无version -> 201",
+    "obs": "非法引用被接受落库 name=comment-xWOPV",
+    "verdict": "失败→BUG-H02",
+    "bug": "BUG-H02"
+  },
+  {
+    "tc": "TC33",
+    "title": "后台评论列表受脏数据影响",
+    "action": "GET console /comments -> 500",
+    "obs": "HTTP 500 | {\"type\":\"about:blank\",\"title\":\"服务器内部错误\",\"status\":500,\"detail\":\"服务器内部发生错误，请稍候再试。\",\"instance\":\"http://127.0.0.1:8090/apis/",
+    "verdict": "失败→BUG-H02",
+    "bug": "BUG-H02"
+  },
+  {
+    "tc": "TC33b",
+    "title": "清理脏评论后列表恢复",
+    "action": "清finalizer+DELETE脏评论后 GET /comments -> 200",
+    "obs": "HTTP 200（应200）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC34",
+    "title": "投稿者登录进入控制台",
+    "action": "login contrib01/Contrib@12345",
+    "obs": "登录 ok=True",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC35",
+    "title": "投稿者访问用户管理被拒",
+    "action": "contrib01 GET /users -> 403",
+    "obs": "HTTP 403（应401/403）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC36",
+    "title": "投稿者修改他人文章被拒",
+    "action": "contrib01 PUT postA/content -> 403",
+    "obs": "HTTP 403（应401/403）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC37",
+    "title": "游客访问控制台接口被拒",
+    "action": "无会话 GET /posts -> 302",
+    "obs": "HTTP 302, Location=/login?authentication_required",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC38",
+    "title": "游客访问后台页面重定向登录",
+    "action": "无会话 GET /console -> 302",
+    "obs": "HTTP 302, Location=/login?authentication_required",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC39",
+    "title": "判定表-未审核不展示",
+    "action": "approved=false,hidden=false; name=comment-NtATj",
+    "obs": "前台不展示（UI 取证脚本核验）",
+    "verdict": "通过",
+    "bug": ""
+  },
+  {
+    "tc": "TC40",
+    "title": "判定表-已审核但隐藏不展示",
+    "action": "approved=true,hidden=true; name=comment-wRupB",
+    "obs": "前台不展示（UI 取证脚本核验）",
+    "verdict": "通过",
+    "bug": ""
+  }
+]

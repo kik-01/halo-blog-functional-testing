@@ -1,0 +1,60 @@
+{
+  "说明": "Playwright 录制的真实 HAR（Fiddler Classic 本机未安装，.saz 待候选人本地补）",
+  "登录请求": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8090/login",
+    "headers": {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Cookie": "XSRF-TOKEN=e53ff5fc-6006-4c4d-b1a3-738e567d14ff",
+      "Origin": "http://127.0.0.1:8090",
+      "Referer": "http://127.0.0.1:8090/login"
+    },
+    "form参数": {
+      "username": "admin",
+      "_csrf": "pdFmVlh46KcPpdpjyi-zIQ8a…",
+      "password(RSA密文,base64)": "aVnmBi7WVb9YxeQn2ipAkzqHaeogpdFoXichxe5K/Hh11nMt…(len=684)"
+    },
+    "password密文长度": 684
+  },
+  "登录响应": {
+    "status": 302,
+    "statusText": "Found",
+    "Location": "/uc",
+    "Set-Cookie": [
+      "device_id=0fd590479d134495a26319c7a22102…",
+      "SESSION=797b15c0-32e0-44f7-a471-9bfc8dbf…"
+    ]
+  },
+  "其他请求样例": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/users/-",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/users/-/permissions",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/plugins/-/bundle.js?t=1797070088911",
+      "status": 307
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/plugins/-/bundle.js?v=76f5c95e74aeb3e8dd9807564e997f0422dfd840787835d4477d8c8e4417bdef",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8090/apis/api.console.halo.run/v1alpha1/plugins/-/bundle.css?t=1797070088974",
+      "status": 307
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "缺陷": "BUG-H01",
+  "路径": "纯控制台UI",
+  "别名原值": "test-post-a",
+  "改为": "hello-halo",
+  "保存写请求": [
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:8090/apis/content.halo.run/v1alpha1/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48",
+      "status": 200,
+      "请求体": "{\"spec\":{\"title\":\"测试文章A：发布流程验证\",\"slug\":\"test-post-a\",\"releaseSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"headSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"baseSnapshot\":\"73b69a32-16e2-4fc1-978d-1206d6b6cdd0\",\"owner\":\"admin\",\"template\":\"\",\"cover\":\"\",\"deleted\":false,\"publish\":true,\"publishTime\":\"2026-12-12T06:04:03.841661800Z\",\"pinned\":false,\"allowComment\":true,\"visible\":\"PUBLIC\",\"priority\":0,\"excerpt\":{\"autoGenerate\":true,\"raw\":\"\"},\"categories\":[\"category-swpVH\"],\"tags\":[\"tag-Ptzgx\"],\"htmlMetas\":[]},\"status\":{\"phase\":\"PUBLISHED\",\"conditions\":[{\"type\":\"PUBLISHED\",\"status\":\"TRUE\",\"lastTransitionTime\":\"2026-12-12T06:04:03.841661800Z\",\"message\":\"Post published successfully.\",\"reason\":\"Published\"},{\"type\":\"CancelledPublish\",\"status\":\"TRUE\",\"lastTransitionTime\":\"2026-12-12T07:33:05.0994",
+      "响应体": "{\"spec\":{\"title\":\"测试文章A：发布流程验证\",\"slug\":\"test-post-a\",\"releaseSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"headSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"baseSnapshot\":\"73b69a32-16e2-4fc1-978d-1206d6b6cdd0\",\"owner\":\"admin\",\"template\":\"\",\"cover\":\"\",\"deleted\":false,\"publish\":true,\"publishTime\":\"2026-12-12T06:04:03.841661800Z\",\"pinned\":false,\"allowComment\":true,\"visible\":\"PUBLIC\",\"priority"
+    },
+    {
+      "method": "PATCH",
+      "url": "http://127.0.0.1:8090/apis/content.halo.run/v1alpha1/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48",
+      "status": 200,
+      "请求体": "[{\"op\":\"add\",\"path\":\"/spec/title\",\"value\":\"测试文章A：发布流程验证\"}]",
+      "响应体": "{\"spec\":{\"title\":\"测试文章A：发布流程验证\",\"slug\":\"test-post-a\",\"releaseSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"headSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"baseSnapshot\":\"73b69a32-16e2-4fc1-978d-1206d6b6cdd0\",\"owner\":\"admin\",\"template\":\"\",\"cover\":\"\",\"deleted\":false,\"publish\":true,\"publishTime\":\"2026-12-12T06:04:03.841661800Z\",\"pinned\":false,\"allowComment\":true,\"visible\":\"PUBLIC\",\"priority"
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:8090/apis/content.halo.run/v1alpha1/posts/40b05b70-f0de-4221-b6f0-9ad49af4fa48",
+      "status": 200,
+      "请求体": "{\"spec\":{\"title\":\"测试文章A：发布流程验证\",\"slug\":\"hello-halo\",\"releaseSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"headSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"baseSnapshot\":\"73b69a32-16e2-4fc1-978d-1206d6b6cdd0\",\"owner\":\"admin\",\"template\":\"\",\"cover\":\"\",\"deleted\":false,\"publish\":true,\"publishTime\":\"2026-12-12T06:04:03.841661800Z\",\"pinned\":false,\"allowComment\":true,\"visible\":\"PUBLIC\",\"priority\":0,\"excerpt\":{\"autoGenerate\":true,\"raw\":\"\"},\"categories\":[\"category-swpVH\"],\"tags\":[\"tag-Ptzgx\"],\"htmlMetas\":[]},\"status\":{\"phase\":\"PUBLISHED\",\"conditions\":[{\"type\":\"PUBLISHED\",\"status\":\"TRUE\",\"lastTransitionTime\":\"2026-12-12T06:04:03.841661800Z\",\"message\":\"Post published successfully.\",\"reason\":\"Published\"},{\"type\":\"CancelledPublish\",\"status\":\"TRUE\",\"lastTransitionTime\":\"2026-12-12T07:33:05.09947",
+      "响应体": "{\"spec\":{\"title\":\"测试文章A：发布流程验证\",\"slug\":\"hello-halo\",\"releaseSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"headSnapshot\":\"51e837fc-5783-4159-8671-d21d26eea01f\",\"baseSnapshot\":\"73b69a32-16e2-4fc1-978d-1206d6b6cdd0\",\"owner\":\"admin\",\"template\":\"\",\"cover\":\"\",\"deleted\":false,\"publish\":true,\"publishTime\":\"2026-12-12T06:04:03.841661800Z\",\"pinned\":false,\"allowComment\":true,\"visible\":\"PUBLIC\",\"priority\""
+    }
+  ],
+  "使用第几个Save按钮": 0,
+  "触发写请求": true,
+  "页面提示": [],
+  "保存成功迹象": false,
+  "现场SQL_slug_hello_halo计数": "2",
+  "公开列表_permalink_hello_halo": [
+    {
+      "title": "测试文章A：发布流程验证",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    },
+    {
+      "title": "Hello Halo",
+      "slug": "hello-halo",
+      "permalink": "/archives/hello-halo"
+    }
+  ],
+  "前台标题": "测试文章A：发布流程验证 - 测试博客",
+  "前台H1": "测试文章A：发布流程验证",
+  "UI可复现": true,
+  "结论": "UI 可复现：控制台改重复别名保存未拦截，落库2篇同slug，permalink冲突"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "tc": "TC29-ui",
+    "title": "已审核可见评论前台展示",
+    "obs": "公开评论接口total=3, c28在列=True; 组件计数='3 条评论'",
+    "verdict": "通过"
+  },
+  {
+    "tc": "TC39-ui",
+    "title": "判定表-未审核前台不展示",
+    "obs": "c39(approved=false)在列=False（应False）",
+    "verdict": "通过"
+  },
+  {
+    "tc": "TC40-ui",
+    "title": "判定表-已审核但隐藏前台不展示",
+    "obs": "c40(approved=true,hidden=true)在列=False（应False）",
+    "verdict": "通过"
+  },
+  {
+    "tc": "TC26-ui",
+    "title": "分类页展示关联文章",
+    "obs": "/categories/qa-cat 含'测试文章A'=True",
+    "verdict": "通过"
+  },
+  {
+    "tc": "TC27-ui",
+    "title": "标签页展示关联文章",
+    "obs": "/tags/qa-tag 含'测试文章A'=True",
+    "verdict": "通过"
+  },
+  {
+    "tc": "TC-search",
+    "title": "前台搜索命中文章",
+    "obs": "/search?keyword=测试文章A 含'测试文章A'=True",
+    "verdict": "通过"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "版本": "Halo v2.27.4（最新稳定版，2026-12-04）",
+  "端口": 8091,
+  "登录": true,
+  "BUG-H01": {
+    "创建文章1": 200,
+    "创建同slug文章2": 200,
+    "文章2响应": "{\"apiVersion\":\"content.halo.run/v1alpha1\",\"kind\":\"Post\",\"metadata\":{\"creationTimestamp\":\"2026-12-12T10:14:42.488523900Z\",\"generateName\":\"post-\",\"name\":\"post-hnlkc6rb\",\"version\":1},\"spec\":{\"allowComment\":true,\"baseSnapshot\":\"43abe46e-7d0a-4492-8989-cd6e3b423d91\",\"categories\":[],\"cover\":\"\",\"deleted\":f",
+    "dup-reg_permalink条数": 2,
+    "结论": "最新版本仍未修复（重复slug被接受，permalink冲突）"
+  },
+  "BUG-H02": {
+    "缺version创建状态": 400,
+    "后台评论列表状态": 200,
+    "结论": "已修复（缺version被拒绝或列表容错200）"
+  },
+  "BUG-H03": {
+    "创建状态": 200,
+    "新增NPE": 0,
+    "新增re_enqueue": 0,
+    "结论": "已修复（autoGenerate=true+空content不再NPE）"
+  }
+}
